@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MX Park Motocross Track</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+background:black;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:15px;
+border-bottom:2px solid red;
+z-index:100;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* PAGE SECTIONS */
+
+.page{
+display:none;
+padding-top:80px;
+min-height:100vh;
+}
+
+.active{
+
+display:block;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:url("Screenshot_20260313_141715_Google.jpg") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:90px;
+background:rgba(0,0,0,0.6);
+padding:30px 60px;
+border-radius:10px;
+letter-spacing:5px;
+}
+
+/* ABOUT GRID */
+
+.info{
+padding:100px 10%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.box{
+background:#1c1c1c;
+padding:30px;
+border-radius:10px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery{
+padding:60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:200;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+}
+
+/* CONTACT */
+
+.contact{
+padding:100px 10%;
+}
+
+.contact-box{
+background:#1c1c1c;
+padding:40px;
+border-radius:10px;
+max-width:600px;
+}
+
+.open{
+color:lime;
+font-weight:bold;
+
+}
+
+/* GLITTER */
+
+.glitter{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+
+<body>
+
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('photos')">Photos</a>
+<a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+<div class="hero">
+<h1>MX PARK</h1>
+</div>
+
+<div class="info">
+
+<div class="box">
+<h3>Track Type</h3>
+<p>
+MX Park is a sandy motocross track designed for deep ruts and maximum traction.
+The terrain is extremely soft like sea sand and works perfectly with scoop tyres.
+</p>
+</div>
+
+<div class="box">
+<h3>Track Level</h3>
+<p>
+Intermediate to advanced riders. The track has technical corners,
+flowing rhythm sections and deep sand training conditions.
+</p>
+</div>
+
+<div class="box">
+<h3>Training Surface</h3>
+<p>
+The sand provides excellent traction and race simulation.
+
+Perfect training for riders preparing for motocross races.
+</p>
+</div>
+
+<div class="box">
+<h3>Opening Hours</h3>
+<p>
+Monday – Sunday<br>
+7AM – 7PM<br>
+Closed when track maintenance is happening.
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PHOTOS PAGE -->
+
+<div id="photos" class="page">
+
+<div class="gallery">
+
+<img src="Screenshot_20260313_141223_Google.jpg">
+<img src="Screenshot_20260313_141320_Google.jpg">
+<img src="Screenshot_20260313_141333_Google.jpg">
+<img src="Screenshot_20260313_141340_Google.jpg">
+<img src="Screenshot_20260313_141355_Google.jpg">
+<img src="Screenshot_20260313_141404_Google.jpg">
+<img src="Screenshot_20260313_141715_Google.jpg">
+
+</div>
+
+</div>
+
+
+<!-- CONTACT PAGE -->
+
+<div id="contact" class="page">
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h2>Track Status</h2>
+
+<p>Status: <span class="open">OPEN</span></p>
+
+<br>
+
+<h2>Ride Price</h2>
+
+<p>
+R150 Per Rider<br>
+Full Day Access
+</p>
+
+<br>
+
+<h2>Opening Hours</h2>
+
+<p>
+Monday – Sunday<br>
+
+7AM – 7PM
+</p>
+
+<br>
+
+<h2>Contact</h2>
+
+<p>
+Phone: +27 00 000 0000<br>
+Email: info@mxpark.co.za
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+<img id="bigimg">
+</div>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(page){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active")
+})
+
+document.getElementById(page).classList.add("active")
+
+}
+
+
+/* IMAGE LIGHTBOX */
+
+const images=document.querySelectorAll(".gallery img")
+const lightbox=document.getElementById("lightbox")
+const bigimg=document.getElementById("bigimg")
+
+images.forEach(img=>{
+img.onclick=()=>{
+lightbox.style.display="flex"
+bigimg.src=img.src
+}
+})
+
+lightbox.onclick=()=>{
+lightbox.style.display="none"
+}
+
+
+/* GLITTER */
+
+for(let i=0;i<100;i++){
+
+let g=document.createElement("div")
+
+
+g.className="glitter"
+
+g.style.left=Math.random()*100+"vw"
+
+g.style.animationDuration=(5+Math.random()*10)+"s"
+
+document.body.appendChild(g)
+
+}
+
+</script>
+
+</body>
+</html>
+
